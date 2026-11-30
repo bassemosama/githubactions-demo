@@ -8,6 +8,13 @@ jobs:
     name: first job
     runs-on: ubuntu-latest
     steps:
-    - name: checkout steps
-      run: echo "first-workflow-job"
+    - name: before checkout
+      run: echo "ls"
       shell: bash
+
+    - name: checkout
+      use: actions/checkout@v3  
+
+    - name: after checkout
+      run: echo "ls"
+      shell: bash  
